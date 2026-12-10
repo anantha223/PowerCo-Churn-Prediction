@@ -1,130 +1,43 @@
-# PowerCo-Churn-Prediction
+# PowerCo Customer Churn — BCG X Job Simulation Study
 
-# 🔋 BCG X Data Science Job Simulation — PowerCo Churn Prediction
+This repository contains a notebook exploring customer churn analysis, feature engineering, classification, and a retention-impact scenario.
 
-![Forage](https://img.shields.io/badge/Forage-BCG%20X-red?style=for-the-badge&logo=data:image/png;base64,)
-![Python](https://img.shields.io/badge/Python-3.10-blue?style=for-the-badge&logo=python)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-orange?style=for-the-badge&logo=scikit-learn)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
+## Important dataset note
 
-> **Virtual Internship Simulation** completed on [Forage](https://forage.com) in collaboration with **BCG X**  
-> **Completed by:** Anantha Reddy | **Date:** July 2026
+The current notebook **generates synthetic demonstration data in code** for `client_data` and `price_data`. It does not load the original BCG/Forage PowerCo client and price datasets. Therefore, the notebook's model metrics and generated charts describe the synthetic data only and must not be presented as verified results on real PowerCo customers.
 
----
+The notebook can be used to understand the workflow and practice the analysis steps. To reproduce a real case-study analysis, replace the synthetic data-generation cells with the authorized original case-study data and rerun the complete workflow.
 
-## 📌 Problem Statement
+## Notebook
 
-**PowerCo** is a major gas and electricity utility supplying SME, corporate, and residential customers.  
-With increasing market liberalisation, customers can freely switch providers — and PowerCo is losing them.
+- [PowerCo churn analysis notebook](BCG_X_PowerCo_ChurnPrediction.ipynb)
 
-> **Key Question:** Is price sensitivity the primary driver of customer churn at PowerCo?  
-> **Goal:** Build a machine learning model to predict churn and quantify the business impact of a retention strategy.
+## Workflow in the notebook
 
----
+1. Generate synthetic client and monthly price data for demonstration.
+2. Explore churn distribution, customer attributes, channels, and price trends.
+3. Engineer price-sensitivity, tenure, and consumption-ratio features.
+4. Encode categorical variables and prepare the modeling table.
+5. Split data into stratified training and test sets.
+6. Train a Random Forest classifier and inspect accuracy, ROC-AUC, classification report, confusion matrix, and feature importance.
+7. Demonstrate a hypothetical discount-impact calculation using explicitly assumed retention and revenue values.
 
-## 🗂️ Project Structure
+## Tools
 
-```
-bcg-powerco-churn/
-│
-├── BCG_X_PowerCo_ChurnPrediction.ipynb   ← Complete notebook (EDA + FE + Model + Summary)
-├── README.md
-└── certificate/
-    └── BCG_X_Forage_Certificate.pdf       ← Completion certificate
-```
+Python, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Jupyter Notebook.
 
----
+## Run
 
-## 🧪 Tasks Completed
+Clone the repository, install the libraries listed above, and open `BCG_X_PowerCo_ChurnPrediction.ipynb` in Jupyter or Google Colab.
 
-| # | Task | Description |
-|---|------|-------------|
-| 1 | **Business Understanding & EDA** | Explored client data and price history; validated churn hypothesis |
-| 2 | **Feature Engineering** | Built price sensitivity features, date features, consumption ratios |
-| 3 | **Churn Prediction Model** | Trained Random Forest classifier; evaluated with ROC-AUC, confusion matrix |
-| 4 | **Executive Summary** | Translated model results into business recommendations for stakeholders |
+## Interpretation and limitations
 
----
+- Synthetic labels and generated features do not establish real-world churn drivers.
+- Any accuracy or ROC-AUC produced by this notebook applies only to its generated data.
+- The discount scenario uses assumptions; it is not a measured causal effect or verified ROI.
+- Do not claim that price sensitivity is a confirmed driver for PowerCo based on the synthetic notebook alone.
 
-## 📊 Key Results
+## Author
 
-| Metric | Score |
-|--------|-------|
-| Model | Random Forest (1000 trees) |
-| Accuracy | ~90% |
-| ROC-AUC | ~0.93 |
-| Churn Rate (Dataset) | ~10% |
-
-### 💡 Top Insights
-- ✅ **Price sensitivity IS a significant churn driver** — customers in the highest price-spread quartile churn at a much higher rate
-- ✅ A **targeted 20% discount** offered only to high-risk customers (churn probability > 50%) is ROI-positive
-- ✅ **Net margin, consumption volume, and tenure** are the strongest predictors of churn
-- ✅ New customers (< 2 years) are at higher risk — early loyalty programs recommended
-
----
-
-## 🛠️ Tech Stack
-
-| Tool | Purpose |
-|------|---------|
-| Python 3.10 | Core language |
-| Pandas & NumPy | Data manipulation |
-| Matplotlib & Seaborn | Visualisation |
-| Scikit-Learn | ML modelling (Random Forest) |
-| Jupyter Notebook | Development environment |
-
----
-
-## 📈 Visualisations Included
-
-- Churn rate distribution (pie + bar chart)
-- Feature distributions — churned vs not churned
-- Churn rate by sales channel
-- Correlation heatmap
-- Price trend analysis (2015)
-- Confusion matrix
-- ROC-AUC curve
-- Top 15 feature importances
-- Price sensitivity vs churn quartile analysis
-
----
-
-## 🚀 How to Run
-
-```bash
-# 1. Clone the repo
-git clone https://github.com/anantha223/bcg-powerco-churn.git
-cd bcg-powerco-churn
-
-# 2. Install dependencies
-pip install pandas numpy matplotlib seaborn scikit-learn jupyter
-
-# 3. Launch the notebook
-jupyter notebook BCG_X_PowerCo_ChurnPrediction.ipynb
-```
-
----
-
-## 🏅 Certificate
-
-This project was completed as part of the **BCG X Data Science Job Simulation** on Forage.
-
-📜 [View Certificate](./certificate/BCG_X_Forage_Certificate.pdf)
-
-**Verification Code:** `6a2e13bf4e515b339a2003e4`  
-**Issued by:** Forage × BCG X | July 2026
-
----
-
-## 👤 Author
-
-**Anantha Reddy**  
-B.Tech — Electrical & Electronics Engineering  
-Vignan's Lara Institute of Technology and Science  
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat&logo=linkedin)](https://linkedin.com/in/anantha23)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-black?style=flat&logo=github)](https://github.com/anantha223)
-
----
-
-> ⭐ *If you found this project useful, consider giving it a star!*
+Anantha Reddy Gorla  
+[LinkedIn](https://linkedin.com/in/anantha23) · [GitHub](https://github.com/anantha223)
